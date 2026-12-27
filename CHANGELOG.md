@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.2 - 2026-12-27
+- Sustituye el face pull por aperturas invertidas en máquina en el Tirón B
+- Cambia el face pull a la versión sentado con cuerda
+
 ## 0.3.1 - 2026-11-15
 - Añade el campo «Duración (min)» al editar una sesión para poder corregirla a mano
 - Al editar una sesión, alarga la duración según las series añadidas en vez de contar el tiempo hasta la edición
