@@ -25,8 +25,9 @@ window.EXERCISES = {
     t: ["Espalda recta, sin balancear el tronco.", "Tira hacia el ombligo.", "Junta las escápulas al final."] },
   "remo-manc": { n: "Remo con mancuerna a una mano", p: ["lats", "midback"], s: ["biceps", "rearDelt"], w0: 12.5, perSide: true, mw: "dumbbell-single-arm-row",
     t: ["Mano y rodilla del mismo lado apoyadas en el banco.", "Espalda plana, paralela al suelo.", "Tira llevando la mancuerna hacia la cadera."] },
-  "face-pull": { n: "Face pull con cuerda", p: ["rearDelt"], s: ["midback", "traps"], w0: 22, mw: "machine-face-pulls",
-    t: ["Polea a la altura de la cara.", "Tira separando la cuerda hacia las orejas.", "Codos altos todo el movimiento."] },
+  /* El id se conserva por compatibilidad con sesiones ya guardadas (antes se hacía de pie) */
+  "face-pull": { n: "Face pull sentado con cuerda", p: ["rearDelt"], s: ["midback", "traps"], w0: 22, mw: "cable-seated-rope-face-pull",
+    t: ["Sentado frente a la polea, con la polea a la altura de la cara.", "Tira separando la cuerda hacia las orejas, con los codos altos.", "Pausa de 1 segundo y vuelve despacio."] },
   "curl-inclinado": { n: "Curl con mancuernas en banco inclinado", p: ["biceps"], s: [], w0: 10, perSide: true, mw: "dumbbell-incline-curl",
     t: ["Banco a 45-60°, brazos colgando por detrás del cuerpo.", "No adelantes el codo al subir.", "Baja del todo para estirar el bíceps."] },
   "curl-martillo": { n: "Curl martillo con mancuernas", p: ["biceps", "forearms"], s: [], w0: 12.5, perSide: true, mw: "dumbbell-hammer-curl",
