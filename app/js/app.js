@@ -44,7 +44,22 @@
   /* Completado = todas las series que hay en pantalla están marcadas (y hay al menos una) */
   const isComplete = sets => sets.length > 0 && sets.every(x => x.done);
   /* Ejercicios del día sin completar (con alguna serie sin marcar) */
-  const pendingEx = s => DAYS[s.day].ex.filter(([id]) => !isComplete(s.entries[id] || [])).length;
+  const pendingEx = s => sessionEx(s).filter(([id]) => !isComplete(s.entries[id] || [])).length;
+
+  /* Ejercicios que se ven en la sesión: los del día y, al final, los que la sesión tiene pero ya no están
+     en ese día (rutina cambiada). Al editar se muestran todos; en un entrenamiento en curso, solo si
+     tienen alguna serie marcada. Mismo formato que DAYS: [id, series, repsMin, repsMax, nota]. */
+  function sessionEx(s) {
+    const plan = DAYS[s.day].ex, inPlan = new Set(plan.map(x => x[0])), ed = editing();
+    const extra = Object.keys(s.entries).filter(id => !inPlan.has(id) && EXERCISES[id] && s.entries[id].length && (ed || s.entries[id].some(x => x.done)))
+      .map(id => {
+        const row = DAYS.flatMap(d => d.ex).find(x => x[0] === id);
+        const rs = s.entries[id].map(x => x.r).filter(r => r != null);
+        const [n, lo, hi] = row ? row.slice(1, 4) : [s.entries[id].length, rs.length ? Math.min(...rs) : 10, rs.length ? Math.max(...rs) : 10];
+        return [id, n, lo, hi, "ya no está en este día"];
+      });
+    return plan.concat(extra);
+  }
   const showConfirm = () => { const c = view.querySelector(".confirm"); if (c) c.scrollIntoView({ block: "center" }); };
 
   /* Solo las series marcadas, sin ejercicios vacíos (lo que se guarda al terminar) */
@@ -155,7 +170,8 @@
     let added = false;
     plan.ex.forEach(([id, planSets]) => { if (!s.entries[id]) { s.entries[id] = newSets(id, planSets); added = true; } });
     if (added) S.save();
-    const cards = plan.ex.map(([id, planSets, lo, hi, note]) => {
+    const rows = sessionEx(s);
+    const cards = rows.map(([id, planSets, lo, hi, note]) => {
       const ex = EXERCISES[id];
       const sets = s.entries[id];
       const nDone = sets.filter(x => x.done).length;
@@ -197,18 +213,18 @@
         </div>` : ""}
       </section>`;
     }).join("");
-    const pct = Math.round(doneEx / plan.ex.length * 100);
+    const pct = Math.round(doneEx / rows.length * 100);
     const ed = editing();
     const conf = ui.confirm === "discard" && !ed ? `<div class="confirm"><b>¿Descartar este entrenamiento?</b><span class="small">Se borran las series que has marcado hoy.</span>
         <div class="row"><button class="btn danger" data-act="discard-yes">Descartar</button><button class="btn ghost" data-act="cancel">Volver</button></div></div>`
       : ui.confirm === "finish" && !ed ? (n => `<div class="confirm"><b>${n === 1 ? "Te queda 1 ejercicio sin completar" : `Te quedan ${n} ejercicios sin completar`}. ¿Terminar igualmente?</b><span class="small">Se guardan solo las series marcadas.</span>
-        <div class="row"><button class="btn danger" data-act="finish-yes">Terminar</button><button class="btn ghost" data-act="cancel">Seguir entrenando</button></div></div>`)(plan.ex.length - doneEx)
+        <div class="row"><button class="btn danger" data-act="finish-yes">Terminar</button><button class="btn ghost" data-act="cancel">Seguir entrenando</button></div></div>`)(rows.length - doneEx)
       : ui.confirm === "cancel-edit" && ed ? `<div class="confirm"><b>¿Descartar los cambios?</b><span class="small">La sesión quedará exactamente como estaba antes de editarla.</span>
         <div class="row"><button class="btn danger" data-act="cancel-edit-yes">Descartar cambios</button><button class="btn ghost" data-act="cancel">Seguir editando</button></div></div>` : "";
     view.innerHTML = `${ed ? `<div class="editbar" role="status">Editando la sesión del ${esc(dateLong(s.start))}</div>
       <div class="editdur"><label class="field" for="editDur"><span class="label">Duración (min)</span><input id="editDur" type="number" inputmode="numeric" min="1" max="600" value="${editMinutes(s, ed)}"></label>
         <span class="muted small">${durHint(ed)}</span></div>` : ""}
-      <div class="session-head"><span class="muted small">${doneEx} de ${plan.ex.length} ejercicios</span><span class="muted small">${plan.sub}</span></div>
+      <div class="session-head"><span class="muted small">${doneEx} de ${rows.length} ejercicios</span><span class="muted small">${plan.sub}</span></div>
       <div class="progressbar"><div style="width:${pct}%"></div></div>
       ${cards}
       ${conf}
@@ -228,8 +244,8 @@
       if (!set.done) {
         if (set.r == null) { const ph = document.getElementById(`r-${id}-${i}`); set.r = parseNum(ph && ph.placeholder); }
         set.done = true;
-        const plan = DAYS[s.day].ex.find(x => x[0] === id);
-        if (isComplete(s.entries[id])) { const idx = DAYS[s.day].ex.indexOf(plan); const nx = DAYS[s.day].ex.slice(idx + 1).find(x => !(s.entries[x[0]] || []).some(y => y.done)); if (nx) ui.open = nx[0]; }
+        const rows = sessionEx(s), idx = rows.findIndex(x => x[0] === id);
+        if (isComplete(s.entries[id])) { const nx = rows.slice(idx + 1).find(x => !(s.entries[x[0]] || []).some(y => y.done)); if (nx) ui.open = nx[0]; }
       } else set.done = false;
       S.save(); render(); return;
     }

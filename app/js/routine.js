@@ -28,6 +28,8 @@ window.EXERCISES = {
   /* El id se conserva por compatibilidad con sesiones ya guardadas (antes se hacía de pie) */
   "face-pull": { n: "Face pull sentado con cuerda", p: ["rearDelt"], s: ["midback", "traps"], w0: 22, mw: "cable-seated-rope-face-pull",
     t: ["Sentado frente a la polea, con la polea a la altura de la cara.", "Tira separando la cuerda hacia las orejas, con los codos altos.", "Pausa de 1 segundo y vuelve despacio."] },
+  "aperturas-invertidas": { n: "Aperturas invertidas en máquina", p: ["rearDelt"], s: ["midback", "traps"], w0: 15, mw: "machine-reverse-fly",
+    t: ["Sentado mirando al respaldo, con el pecho apoyado.", "Codos ligeramente flexionados y fijos; abre los brazos hacia atrás juntando las escápulas.", "Pausa de 1 segundo y vuelve despacio."] },
   "curl-inclinado": { n: "Curl con mancuernas en banco inclinado", p: ["biceps"], s: [], w0: 10, perSide: true, mw: "dumbbell-incline-curl",
     t: ["Banco a 45-60°, brazos colgando por detrás del cuerpo.", "No adelantes el codo al subir.", "Baja del todo para estirar el bíceps."] },
   "curl-martillo": { n: "Curl martillo con mancuernas", p: ["biceps", "forearms"], s: [], w0: 12.5, perSide: true, mw: "dumbbell-hammer-curl",
@@ -94,6 +96,6 @@ window.DAYS = [
     ["press-incl-smith", 3, 6, 10], ["dips", 3, 8, 12], ["doble-polea", 3, 12, 15], ["tiron-lateral-polea", 3, 12, 20], ["elev-frontal", 2, 12, 15],
     ["maquina-triceps", 3, 8, 12], ["triceps-tras-nuca", 2, 10, 12], ["flexiones", 2, 8, 30, "al fallo, opcional"]] },
   { name: "Tirón B", sub: "Espalda · Bíceps · Core", ex: [
-    ["dominada-asistida", 4, 6, 10], ["jalon-inclinado", 3, 8, 12], ["remo-sentado", 3, 8, 12], ["face-pull", 3, 12, 15],
+    ["dominada-asistida", 4, 6, 10], ["jalon-inclinado", 3, 8, 12], ["remo-sentado", 3, 8, 12], ["aperturas-invertidas", 3, 12, 15],
     ["maquina-curl", 3, 8, 12], ["curl-martillo", 3, 10, 12], ["abdominales", 3, 12, 20]] }
 ];
